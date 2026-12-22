@@ -206,6 +206,17 @@ p {
   border-top: 1px solid #E5E2DC;
 }
 
+.book-quotes-section .books-year-header {
+  margin-bottom: 14px;
+}
+
+#books .book-quotes-intro {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #555555;
+  margin-bottom: 24px;
+}
+
 @media (max-width: 979px) {
   .books-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
