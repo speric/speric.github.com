@@ -7,6 +7,13 @@ header_img: "quotes.jpg"
 <div id="books">
   <h2>Books</h2>
 
+  <nav class="books-year-nav" aria-label="Jump to year">
+    {% for group in site.data.books %}
+    <a href="#year-{{ group.year }}">{{ group.year }}</a>
+    {% endfor %}
+    <a class="books-year-nav-quotes" href="#book-quotes">Book Quotes</a>
+  </nav>
+
   {% for group in site.data.books %}
   <section class="books-year-section" id="year-{{ group.year }}">
     <div class="books-year-header">

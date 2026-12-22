@@ -1,21 +1,23 @@
 ---
 layout: layout
 ---
-<div class="post">
-  <h2><a href="{{ page.url }}">{{ page.title }}</a></h2>
-  {{ page.date | date: "%B %e, %Y" }}
-  <br/>
-  <div class="row-fluid" style="margin-top:10px;">
-    <div class="span12">
-      {{ content }}
+<article class="post prose-content">
+  <header class="post-header">
+    <h2><a href="{{ page.url }}">{{ page.title }}</a></h2>
+    <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %e, %Y" }}</time>
+  </header>
 
-      {% if page.hn %}
-        <br/>
+  <div class="post-body">
+    {{ content }}
 
-        <p>
-          You can discuss this post at <a href="{{ page.hn }}">Hacker News</a>.
-        </p>
-      {% endif %}
-    </div>
+    {% if page.hn %}
+      <p class="post-discussion">
+        You can discuss this post at <a href="{{ page.hn }}">Hacker News</a>.
+      </p>
+    {% endif %}
   </div>
-</div>
+
+  <div class="page-back-footer">
+    <a class="back-link" href="/">&larr; All Posts</a>
+  </div>
+</article>

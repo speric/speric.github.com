@@ -5,10 +5,24 @@ header_img: "quotes.jpg"
 description: A collection of thought-provoking quotes.
 ---
 
-<h2>Quotes</h2>
+<div class="prose-content quotes-page">
+  <div class="quotes-header">
+    <h2>Quotes</h2>
+    <span class="quotes-count" id="quotes-count"></span>
+  </div>
 
-<br/>
+  <div class="quotes-filter">
+    <input
+      type="search"
+      id="quotes-search"
+      class="quotes-search-input"
+      placeholder="Filter quotes by keyword or author…"
+      aria-label="Filter quotes by keyword or author"
+      autocomplete="off"
+    />
+  </div>
 
+  <div id="quotes-list">
 <blockquote>
   <p>
     Anyway, you never know what worse luck your bad luck has saved you from.
@@ -732,3 +746,48 @@ Let us therefore hold, that our life will be framed in best accordance with the 
   <p>When therefore we are hindered, or disturbed, or grieved, let us never attribute it to others, but to ourselves; that is, to our own principles. An uninstructed person will lay the fault of his own bad condition upon others. Someone just starting instruction will lay the fault on himself. Some who is perfectly instructed will place blame neither on others nor on himself.</p>
   <small><a href="http://en.wikipedia.org/wiki/Epictetus">Epictetus</a></small>
 </blockquote>
+  </div>
+  <p class="quotes-empty" id="quotes-empty" hidden>No matching quotes found.</p>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('quotes-search');
+  var list = document.getElementById('quotes-list');
+  var countEl = document.getElementById('quotes-count');
+  var emptyEl = document.getElementById('quotes-empty');
+  if (!input || !list) return;
+
+  var items = Array.prototype.slice.call(list.querySelectorAll('blockquote'));
+  var total = items.length;
+  var texts = items.map(function (el) { return (el.textContent || '').toLowerCase(); });
+
+  function update() {
+    var q = input.value.trim().toLowerCase();
+    var terms = q ? q.split(/\s+/) : [];
+    var shown = 0;
+
+    for (var i = 0; i < items.length; i++) {
+      var match = true;
+      for (var t = 0; t < terms.length; t++) {
+        if (texts[i].indexOf(terms[t]) === -1) {
+          match = false;
+          break;
+        }
+      }
+      items[i].style.display = match ? '' : 'none';
+      if (match) shown++;
+    }
+
+    if (countEl) {
+      countEl.textContent = q ? (shown + ' of ' + total + ' quotes') : (total + ' quotes');
+    }
+    if (emptyEl) {
+      emptyEl.hidden = shown > 0;
+    }
+  }
+
+  input.addEventListener('input', update);
+  update();
+})();
+</script>
