@@ -58,7 +58,172 @@ p {
 }
 
 #books p {
- margin-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.books-year-section {
+  margin-top: 32px;
+  margin-bottom: 44px;
+}
+
+.books-year-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid #E5E2DC;
+  padding-bottom: 8px;
+  margin-bottom: 22px;
+}
+
+.books-year-title {
+  font-family: "Roboto", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #2D2D2D;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.books-year-count {
+  font-size: 14px;
+  color: #777777;
+  font-weight: 400;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 26px 18px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.book-card:hover,
+.book-card:focus {
+  text-decoration: none;
+}
+
+.book-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #EAE7E1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 4%,
+    rgba(0, 0, 0, 0.08) 6%,
+    rgba(255, 255, 255, 0) 10%
+  );
+  pointer-events: none;
+}
+
+.book-card:hover .book-cover,
+.book-card:focus .book-cover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18), 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-cover-fallback {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #3A4A5A 0%, #242E38 100%);
+  color: #FAF9F6;
+}
+
+.book-cover-fallback-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.book-cover-fallback-author {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.book-meta {
+  margin-top: 9px;
+}
+
+.book-title {
+  font-size: 13.5px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #2D2D2D;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.book-card:hover .book-title,
+.book-card:focus .book-title {
+  color: #0077CC;
+}
+
+.book-author {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #6B6B6B;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-quotes-section {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid #E5E2DC;
+}
+
+@media (max-width: 979px) {
+  .books-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .books-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
 }
 
 .post-links {
@@ -247,6 +412,15 @@ a:hover {
   }
   
   /* Fix Bootstrap 2 grid on mobile */
+  .container {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .row {
+    margin-left: 0;
+  }
+
   .span12, .span8, .span5, .span4 {
     width: 100%;
     margin-left: 0;

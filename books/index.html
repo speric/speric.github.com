@@ -7,176 +7,64 @@ header_img: "quotes.jpg"
 <div id="books">
   <h2>Books</h2>
 
-  <br/>
+  {% for group in site.data.books %}
+  <section class="books-year-section" id="year-{{ group.year }}">
+    <div class="books-year-header">
+      <h3 class="books-year-title">{{ group.year }}</h3>
+      <span class="books-year-count">{{ group.books.size }} {% if group.books.size == 1 %}book{% else %}books{% endif %}</span>
+    </div>
 
-  <p><strong>2026</strong></p>
+    <div class="books-grid">
+      {% for book in group.books %}
+      <a class="book-card" href="{{ book.url }}" title="{{ book.title | escape }} by {{ book.author | escape }}" target="_blank" rel="noopener noreferrer">
+        <div class="book-cover">
+          {% if book.cover %}
+          <img src="/assets/images/books/{{ book.cover }}" alt="{{ book.title | escape }} by {{ book.author | escape }}" loading="lazy" />
+          {% else %}
+          <div class="book-cover-fallback">
+            <span class="book-cover-fallback-title">{{ book.title }}</span>
+            <span class="book-cover-fallback-author">{{ book.author }}</span>
+          </div>
+          {% endif %}
+        </div>
+        <div class="book-meta">
+          <div class="book-title">{{ book.title }}</div>
+          <div class="book-author">{{ book.author }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
 
-  <p><i><a href="https://www.amazon.com/SOG-Codename-Dynamite-MACV-SOG-Personal/dp/B0C9SB8JGP">SOG Codename Dynamite: A MACV-SOG 1-0's Personal Journal</a></i> by Henry L. Thompson</p>
-  <p><i><a href="https://www.amazon.com/Scipio-Africanus-Greater-Than-Napoleon/dp/0306813637">Scipio Africanus: Greater Than Napoleon</a></i> by B. H. Liddell Hart</p>
-  <p><i><a href="https://www.amazon.com/Spy-Traitor-Greatest-Espionage-Story/dp/1101904194">The Spy and the Traitor: The Greatest Espionage Story of the Cold War</a></i> by Ben Macintyre</p>
-  <p><i><a href="https://www.amazon.com/Spy-Among-Friends-Philby-Betrayal/dp/0804136637">A Spy Among Friends: Kim Philby and the Great Betrayal</a></i> by Ben Macintyre</p>
-  <p><i><a href="https://www.amazon.com/Battle-Cry-Freedom-Civil-War/dp/019516895X">Battle Cry of Freedom: The Civil War Era</a></i> by James M. McPherson</p>
-  <p><i><a href="https://www.amazon.com/Stillness-Appomattox-Army-Potomac-Vol/dp/0385044518">A Stillness at Appomattox (Army of the Potomac, Vol. 3)</a></i> by Bruce Catton</p>
-  <p><i><a href="https://www.amazon.com/Landscape-Turned-Red-Battle-Antietam/dp/0618344195">Landscape Turned Red: The Battle of Antietam</a></i> by Stephen W. Sears</p>
-  <p><i><a href="https://www.amazon.com/Audible-Gettysburg/dp/B0CJCLJPFD">Gettysburg</a></i> by Stephen W. Sears</p>
-  <p><i><a href="https://www.amazon.com/Band-Brothers-Regiment-Airborne-Normandy/dp/1501179403/">Band of Brothers: E Company, 506th Regiment, 101st Airborne from Normandy to Hitler's Eagle's Nest</a></i> by Stephen E. Ambrose</p>
-  <p><i><a href="https://www.amazon.com/dp/1324094648">The Gales of November: The Untold Story of the Edmund Fitzgerald</a></i> by John U. Bacon</p>
-  <p><i><a href="https://www.amazon.com/Ruby-Ridge-Tragedy-Weaver-Family/dp/006000794X">Ruby Ridge: The Truth and Tragedy of the Randy Weaver Family</a></i> by Jess Walter</p>
-  <br/>
-  
-  <p><strong>2025</strong></p>
+  <div class="book-quotes-section">
+    <h2>Book Quotes</h2>
 
-  <p><i><a href="https://www.amazon.com/Storm-Steel-Penguin-Classics-Deluxe/dp/0142437905">The Storm of Steel</a></i> by Ernst Jünger</p>
-  <p><i><a href="https://cdn.mises.org/anatomy-of-the-state.pdf">The Anatomy of the State</a></i> by Murray Rothbard</p>
-  <p><i><a href="https://www.amazon.com/Hunting-Eichmann-Survivors-Agency-Notorious/dp/0547248024">Hunting Eichmann</a></i> by Neal Bascomb</p>
-  <p><i><a href="https://www.amazon.com/Emerald-Mile-Fastest-History-Through/dp/1439159866">The Emerald Mile: The Epic Story of the Fastest Ride in History Through the Heart of the Grand Canyon</a></i> by Kevin Fedarko</p>
-  <p><i><a href="https://www.amazon.com/Over-Edge-Death-Grand-Canyon/dp/097009731X">Over the Edge: Death in Grand Canyon</a></i> by Thomas M. Myers & Michael P. Ghiglieri</p>
-  <p><i><a href="https://www.amazon.com/Midnight-Chernobyl-Greatest-Nuclear-Disaster/dp/1501134612/">Midnight in Chernobyl: The Untold Story of the World's Greatest Nuclear Disaster</a></i> by Adam Higginbotham</p>
-  <p><i><a href="https://www.amazon.com/Battle-Spain-Spanish-Civil-1936-1939/dp/014303765X">The Battle for Spain: The Spanish Civil War 1936-1939</a></i> by Antony Beevor</p>
-  <p><i><a href="https://www.amazon.com/dp/1777493897/">Mine Were of Trouble: A Nationalist Account of the Spanish Civil War</a></i> by Peter Kemp</p>
-  <p><i><a href="https://www.amazon.com/Bloodlands-Europe-Between-Hitler-Stalin-dp-1541600061/dp/1541600061/">Bloodlands: Europe Between Hitler and Stalin</a></i> by Timothy Snyder</p>
-  <p><i><a href="https://www.amazon.com/Waco-Koresh-Branch-Davidians-Legacy/dp/1982186100">Waco: David Koresh, the Branch Davidians, and A Legacy of Rage</a></i> by Jeff Guinn</p>
-  <p><i><a href="https://www.amazon.com/Country-Old-Men-Cormac-McCarthy/dp/0375706674">No Country for Old Men</a></i> by Cormac McCarthy</p>
-  <p><i><a href="https://www.amazon.com/Endurance-Alfred-Lansing-audiobook/dp/B0018DNFY6/">Endurance: Shackleton's Incredible Voyage</a></i> by Alfred Lansing</p>
-  <p><i><a href="https://www.amazon.com/Desert-Fox-Storied-Military-Career/dp/162157721X">Desert Fox: The Storied Military Career of Erwin Rommel</a></i> by Samuel W. Mitcham Jr.</p>
-  <p><i><a href="https://www.amazon.com/dp/0399178643">Who Can Hold the Sea: The U.S. Navy in the Cold War 1945-1960</a></i> by James D. Hornfischer</p>
-  <br/>
+    <br/>
 
-  <p><strong>2024</strong></p>
+    <p>
+      Quotes from books I've read, powered by
+      <a href="https://github.com/speric/kindle-highlights">kindle-highlights</a>.
+    </p>
 
-  <p><i><a href="https://www.amazon.com/Grant-Ron-Chernow/dp/159420487X/">Grant</a></i> by Ron Chernow</p>
-  <p><i><a href="https://www.amazon.com/Bronze-Age-Mindset-Pervert/dp/1983090441/">Bronze Age Mindset</a></i> by BAP</p>
-  <p><i><a href="https://www.amazon.com/Elon-Musk-Walter-Isaacson/dp/1982181281">Elon Musk</a></i> by Walter Isaacson</p>
-
-  <br/>
-
-  <p><strong>2023</strong></p>
-
-  <p><i><a href="https://www.amazon.com/Southern-Storm-Shermans-March-Sea/dp/0060598689">Southern Storm: Sherman's March to the Sea</a></i> by Noah Andre Trudeau</p>
-  <p><i><a href="https://www.amazon.com/William-Tecumseh-Sherman-audiobook/dp/B01GF4DD08/">William Tecumseh Sherman: In the Service of My Country: A Life</a></i> by James Lee McDonough</p>
-  <p><i><a href="https://www.amazon.com/Extreme-Ownership-U-S-Navy-SEALs/dp/1250067057">Extreme Ownership: How U.S. Navy SEALs Lead and Win</a></i> by Jocko Willink & Leif Babin</p>
-  <p><i><a href="https://www.amazon.com/Hue-1968-Turning-American-Vietnam/dp/0802127002">Hue 1968: A Turning Point of the American War in Vietnam</a></i> by Mark Bowden</p>
-  <p><i><a href="https://www.amazon.com/Napoleon-Andrew-Roberts-audiobook/dp/B00OSF1O44/">Napoleon: A Life</a></i> by Andrew Roberts</p>
-  <p><i><a href="https://www.amazon.com/gp/product/B00U03R6KY">Waterloo: The History of Four Days, Three Armies, and Three Battles</a></i> by Bernard Cornwell</p>
-
-  <br/>
-
-  <p><strong>2022</strong></p>
-
-  <p><i><a href="https://www.amazon.com/Barbarian-Days-Surfing-William-Finnegan/dp/0143109391">Barbarian Days: A Surfing Life</a></i> by William Finnegan</p>
-  <p><i><a href="https://www.amazon.com/Blood-Garden-Flagrant-History-Knicks/dp/1982132116">Blood in the Garden: The Flagrant History of the 1990s New York Knicks</a></i> by Chris Herring</p>
-  <p><i><a href="https://www.amazon.com/Breathe-Life-Flow-Rickson-Gracie/dp/0063018950">Breathe: A Life in Flow</a></i> by Rickson Gracie</p>
-  <p><i><a href="https://www.amazon.com/Danaher-Diaries-Danahers-Jiu-Jitsu-Training-ebook/dp/B07TZWG61G">The Danaher Diaries: Musings on Jiu-Jitsu, Kaizen, Training, and Living</a></i> by John Danaher</p>
-  <p><i><a href="https://www.amazon.com/Fighting-Talk-Forty-Maxims-Strategy/dp/1597973076">Fighting Talk: Forty Maxims on War, Peace, and Strategy</a></i> by Colin S. Gray</p>
-  <p><i><a href="https://www.amazon.com/No-More-Mr-Nice-Guy/dp/0762415339">No More Mr Nice Guy</a></i> by Robert A. Glover</p>
-  <p><i><a href="https://www.amazon.com/Body-Keeps-Score-Healing-Trauma/dp/0143127748">The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma</a></i> by Bessel van der Kolk</p>
-  <p><i><a href="https://www.amazon.com/Spy-Who-Came-in-from-Cold-audiobook/dp/B007N6GJ3G/">The Spy Who Came In From The Cold</a></i> by John le Carré</p>
-  <p><i><a href="https://www.amazon.com/Good-Hand-Brotherhood-Transformation-American/dp/1984881515">The Good Hand: A Memoir of Work, Brotherhood, and Transformation in an American Boomtown</a></i> by Michael Smith</p>
-
-  <br/>
-
-  <p><strong>2021</strong></p>
-
-  <p><i><a href="https://greenlights.com/">Greenlights</a></i> by Matthew McConaughey</p>
-  <p><i><a href="https://www.jordanbpeterson.com/12-rules-for-life/">12 Rules for Life: An Antidote to Chaos</a></i> by Jordan Peterson</p>
-  <p><i><a href="https://www.amazon.com/About-Face-Odyssey-American-Warrior/dp/0671695347">About Face: The Odyssey of an American Warrior</a></i> by Col. David H. Hackworth</p>
-  <p><i><a href="https://www.jordanbpeterson.com/beyond-order-12-more-rules-for-life/">Beyond Order: 12 More Rules for Life</a></i> by Jordan Peterson</p>
-  <p><i><a href="https://www.amazon.com/Good-Strategy-Bad-Difference-Matters/dp/0307886239">Good Strategy Bad Strategy</a></i> by Richard Rumelt</p>
-  <p><i><a href="https://www.amazon.com/Devils-Highway-True-Story/dp/0316010804">The Devil's Highway: A True Story</a></i> by Luis Alberto Urrea</p>
-  <p><i><a href="https://www.amazon.com/Hells-Angels-Strange-Terrible-Saga/dp/0345410084/">Hell's Angels: A Strange and Terrible Saga</a></i> by Hunter S. Thompson</p>
-  <p><i><a href="https://www.davidgrann.com/book/killers-of-the-flower-moon/">Killers of the Flower Moon: The Osage Murders and the Birth of the FBI</a></i> by David Grann</p>
-  <p><i><a href="https://www.amazon.com/Achtung-Panzer-Cassell-Military-Classics/dp/0304352853">Achtung - Panzer! The Development of Tank Warfare</a></i> by Heinz Guderian</p>
-  <p><i><a href="https://www.amazon.com/Masters-Doom-Created-Transformed-Culture/dp/0812972155">Masters of Doom: How Two Guys Created an Empire and Transformed Pop Culture</a></i> by David Kushner</p>
-  <p><i><a href="https://www.amazon.com/Certain-Win-Strategy-Applied-Business/dp/1413453767/">Certain to Win: The Strategy of John Boyd, Applied to Business </a></i> by Chet Richards</p>
-  <p><i><a href="https://www.amazon.com/Kitchen-Confidential-Updated-Adventures-Underbelly/dp/0060899220/">Kitchen Confidential: Adventures in the Culinary Underbelly</a></i> by Anthony Bourdain</p>
-  <p><i><a href="https://www.amazon.com/Prince-Niccolo-Machiavelli/dp/1503017826">The Prince</a></i> by Niccolo Machiavelli</p>
-
-  <br/>
-
-  <p><strong>2020</strong></p>
-
-  <p><i><a href="https://www.amazon.com/Sherman-Soldier-Realist-American/dp/B07YPLX4L7/">Sherman: Soldier, Realist, American</a></i> by B.H. Liddell Hart</p>
-  <p><i><a href="https://www.amazon.com/Augustus-First-Emperor-Adrian-Goldsworthy/dp/0300216661">Augustus: First Emperor of Rome</a></i> by Adrian Goldsworthy</p>
-  <p><i><a href="https://www.bloomsbury.com/uk/the-anarchy-9781408864371/">The Anarchy: The Relentless Rise of the East India Company</a></i> by William Dalrymple</p>
-  <p><i><a href="https://www.audible.com/pd/The-Right-Stuff-Audiobook/B077K8CR41">The Right Stuff</a></i> by Tom Wolfe</p>
-  <p><i><a href="https://www.audible.com/pd/Skunk-Works-Audiobook/B011LR4PW4">Skunk Works: A Personal Memoir of My Years of Lockheed</a></i> by Ben Rich</p>
-  <p><i><a href="https://www.penguinrandomhouse.com/books/556683/the-ride-of-a-lifetime-by-robert-iger/">The Ride of a Lifetime</a></i> by Robert Iger</p>
-  <p><i><a href="https://www.amazon.com/Old-Breed-At-Peleliu-Okinawa/dp/0891419195">With the Old Breed: At Peleliu and Okinawa</a></i> by E.B. Sledge</p>
-  <p><i><a href="https://www.simonandschuster.com/books/Empire-of-the-Summer-Moon/S-C-Gwynne/9781416591061">Empire of the Summer Moon</a></i> by S.C. Gwynne</p>
-  <p><i><a href="https://www.amazon.com/Devil-White-City-Madness-Changed/dp/0375725601">The Devil in the White City</a></i> by Erik Larson</p>
-  <p><i><a href="https://www.amazon.com/Topgun-American-Story-Dan-Pedersen/dp/0316416266">Topgun: An American Story </a></i> by Dan Pedersen</p>
-  <p><i><a href="https://www.amazon.com/Legacy-Ashes-History-Tim-Weiner/dp/0307389006">Legacy of Ashes: The History of the CIA </a></i> by Tim Weiner</p>
-  <p><i><a href="https://www.amazon.com/Team-Teams-Rules-Engagement-Complex/dp/1591847486">Team of Teams: New Rules of Engagement for a Complex World</a></i> by Gen. Stanley McChrystal</p>
-  <p><i><a href="https://www.amazon.com/Eat-Peach-Memoir-David-Chang/dp/152475921X">Eat a Peach: A Memoir</a></i> by David Chang</p>
-  <p><i><a href="https://www.amazon.com/True-Grit-Novel-Charles-Portis/dp/159020459X/">True Grit: A Novel</a></i> by Charles Portis</p>
-  <p><i><a href="https://www.amazon.com/Long-Obedience-Same-Direction-Discipleship/dp/0830822577">A Long Obedience in the Same Direction</a></i> by Eugene Peterson</p>
-  <p><i><a href="https://www.amazon.com/How-cked-Your-Management-uncomfortable/dp/0995964300">How F*cked Up Is Your Management?</a></i> by Johnathan & Melissa Nightingale</p>
-
-  <br/>
-
-  <p><strong>2019</strong></p>
-
-  <p><i><a href="https://www.amazon.com/gp/product/B00640Z0RI/">Dispatches</a></i> by Michael Herr</p>
-  <p><i><a href="https://www.amazon.com/One-Bullet-Away-Making-Officer/dp/0618556133/">One Bullet Away: The Making of a Marine Officer</a></i> by Nathaniel Fick</p>
-  <p><i><a href="https://www.amazon.com/Thinking-Systems-Donella-H-Meadows/dp/1603580557">Thinking in Systems: A Primer</a></i> by Donella Meadows</p>
-  <p><i><a href="https://www.amazon.com/Soul-New-Machine-Tracy-Kidder/dp/0316491977">The Soul of a New Machine</a></i> by Tracy Kidder</p>
-  <p><i><a href="https://www.amazon.com/Phoenix-Project-DevOps-Helping-Business/dp/0988262592">The Phoenix Project</a></i> by Gene Kim, Kevin Behr & George Spafford</p>
-  <p><i><a href="https://www.amazon.com/Making-Atomic-Bomb-Richard-Rhodes/dp/1451677618">The Making of the Atomic Bomb</a></i> by Richard Rhodes</p>
-  <p><i><a href="https://www.amazon.com/Rise-Fall-Third-Reich-History/dp/1451651686">The Rise and Fall of the Third Reich: A History of Nazi Germany</a></i> by William L. Shirer</p>
-  <p><i><a href="https://www.amazon.com/Guns-August-Pulitzer-Prize-Winning-Outbreak/dp/0345476093">The Guns of August</a></i> by Barbara W. Tuchman</p>
-  <p><i><a href="https://www.amazon.com/Bed-Board-Plain-About-Marriage/dp/0998917117/">Bed and Board: Plain Talk About Marriage</a></i> by Robert Farrar Capon</p>
-  <p><i><a href="https://www.amazon.com/Image-Guide-Pseudo-Events-America/dp/0679741801">The Image: A Guide to Pseudo-Events in America</a></i> by Daniel J. Boorstin</p>
-  <p><i><a href="https://www.amazon.com/Call-Sign-Chaos-Learning-Lead/dp/0812996836">Call Sign Chaos: Learning to Lead</a></i> by Jim Mattis</p>
-  <p><i><a href="https://www.amazon.com/dp/B07P1NNTSD/">The Man Who Solved the Market: How Jim Simons Launched the Quant Revolution</a></i> by Gregory Zuckerman</p>
-
-  <br/>
-
-  <p><strong>2018</strong></p>
-
-  <p><i><a href="https://www.amazon.com/gp/product/1598561685/">Institutes of the Christian Religion</a></i> by John Calvin</p>
-  <p><i><a href="https://www.amazon.com/Becoming-Technical-Leader-Problem-Solving-Approach/dp/0932633021">Becoming a Technical Leader: An Organic Problem-Solving Approach</a></i> by Gerald Weinberg</p>
-  <p><i><a href="https://www.amazon.com/Power-Broker-Robert-Moses-Fall/dp/0394720245">The Power Broker: Robert Moses and the Fall of New York</a></i> by Robert A. Caro</p>
-
-  <br/>
-
-  <p><strong>2017</strong></p>
-
-  <p><i><a href="https://www.amazon.com/Armed-Forces-Officer-1950/dp/098836963X">The Armed Forces Officer (1950 Edition)</a></i> by S.L.A. Marshall</p>
-  <p><i><a href="https://www.amazon.com/Modern-Social-Imaginaries-Public-Planet/dp/0822332930">Modern Social Imaginaries</a></i> by Charles Taylor</p>
-  <p><i><a href="https://www.amazon.com/Evolution-Fall-William-T-Cavanaugh/dp/0802873790">Evolution and The Fall</a></i> by William Cavanaugh & James K.A. Smith</p>
-  <p><i><a href="https://www.amazon.com/gp/product/0743246136">Steel My Soldiers' Hearts</a></i> by Col. David H. Hackworth</p>
-  <p><i><a href="https://www.amazon.com/Platoon-Leader-Memoir-Command-Combat/dp/0891418008">Platoon Leader: A Memoir of Command in Combat</a></i> by James R. McDonough</p>
-  <p><i><a href="https://pragprog.com/book/jwdsal/a-common-sense-guide-to-data-structures-and-algorithms">A Common-Sense Guide to Data Structures and Algorithms</a></i> by Jay Wengrow</p>
-  <p><i><a href="https://www.amazon.com/Hard-Thing-About-Things-Building/dp/0062273205">The Hard Thing About Hard Things</a></i> by Ben Horowitz</p>
-
-  <br/>
-
-  <h2>Book Quotes</h2>
-
-  <br/>
-
-  <p>
-    Quotes from books I've read, powered by
-    <a href="https://github.com/speric/kindle-highlights">kindle-highlights</a>.
-  </p>
-
-  <p><i><a href="/books/good-strategy-bad-strategy">Good Strategy Bad Strategy</a></i> by Richard Rumelt</p>
-  <p><i><a href="/books/becoming-a-technical-leader">Becoming A Technical Leader: An Organic Problem-Solving Approach</a></i> by Gerald Weinberg</p>
-  <p><i><a href="/books/institutes-of-the-christian-religion">Institutes of the Christian Religion</a></i> by John Calvin</p>
-  <p><i><a href="/books/platoon-leader">Platoon Leader: A Memoir Of Command in Combat</a></i> by James R. McDonough</p>
-  <p><i><a href="/books/being-geek">Being Geek: The Software Developer's Career Handbook</a></i> by Michael Lopp</p>
-  <p><i><a href="/books/how-not-to-be-secular">How (Not) To Be Secular</a></i> by James K.A. Smith</p>
-  <p><i><a href="/books/the-wisdom-of-stability">The Wisdom Of Stability</a></i> by Jonathan Wilson-Hartgrove</p>
-  <p><i><a href="/books/lean-architecture-for-agile-software-development">Lean Architecture: for Agile Software Development</a></i> by James O. Coplien and Gertrud Bjornvig</p>
-  <p><i><a href="/books/the-pragmatic-programmer">The Pragmatic Programmer</a></i> by Andy Hunt and Dave Thomas</p>
-  <p><i><a href="/books/from-the-garden-to-the-city">From The Garden To The City</a></i> by John Dyer</p>
-  <p><i><a href="/books/the-art-of-the-commonplace">The Art of the Commonplace</a></i> by Wendell Berry</p>
-  <p><i><a href="/books/kiss-or-kill">Kiss Or Kill: Confessions of a Serial Climber</a></i> by Mark Twight</p>
-  <p><i><a href="/books/the-forsyte-saga-man-of-property">The Forsyte Saga: Man of Property</a></i> by John Galsworthy</p>
-  <p><i><a href="/books/the-forsyte-saga-in-chancery">The Forsyte Saga: In Chancery</a></i> by John Galsworthy</p>
-  <p><i><a href="/books/starting-strength">Starting Strength</a></i> by Mark Rippetoe</p>
-  <p><i><a href="/books/the-little-way-of-ruthie-leming">The Little Way of Ruthie Leming</a></i> by Rod Derher</p>
-  <p><i><a href="/books/thus-spake-zarathustra">Thus Spake Zarathustra</a></i> by Friedrich Nietszche</p>
-  <p><i><a href="/books/how-to-win-friends">How to Win Friends and Influence People</a></i> by Dale Carnegie</p>
-  <p><i><a href="/books/tinker-tailor-soldier-spy">Tinker, Tailor, Soldier, Spy</a></i> by John le Carre</p>
+    <p><i><a href="/books/good-strategy-bad-strategy">Good Strategy Bad Strategy</a></i> by Richard Rumelt</p>
+    <p><i><a href="/books/becoming-a-technical-leader">Becoming A Technical Leader: An Organic Problem-Solving Approach</a></i> by Gerald Weinberg</p>
+    <p><i><a href="/books/institutes-of-the-christian-religion">Institutes of the Christian Religion</a></i> by John Calvin</p>
+    <p><i><a href="/books/platoon-leader">Platoon Leader: A Memoir Of Command in Combat</a></i> by James R. McDonough</p>
+    <p><i><a href="/books/being-geek">Being Geek: The Software Developer's Career Handbook</a></i> by Michael Lopp</p>
+    <p><i><a href="/books/how-not-to-be-secular">How (Not) To Be Secular</a></i> by James K.A. Smith</p>
+    <p><i><a href="/books/the-wisdom-of-stability">The Wisdom Of Stability</a></i> by Jonathan Wilson-Hartgrove</p>
+    <p><i><a href="/books/lean-architecture-for-agile-software-development">Lean Architecture: for Agile Software Development</a></i> by James O. Coplien and Gertrud Bjornvig</p>
+    <p><i><a href="/books/the-pragmatic-programmer">The Pragmatic Programmer</a></i> by Andy Hunt and Dave Thomas</p>
+    <p><i><a href="/books/from-the-garden-to-the-city">From The Garden To The City</a></i> by John Dyer</p>
+    <p><i><a href="/books/the-art-of-the-commonplace">The Art of the Commonplace</a></i> by Wendell Berry</p>
+    <p><i><a href="/books/kiss-or-kill">Kiss Or Kill: Confessions of a Serial Climber</a></i> by Mark Twight</p>
+    <p><i><a href="/books/the-forsyte-saga-man-of-property">The Forsyte Saga: Man of Property</a></i> by John Galsworthy</p>
+    <p><i><a href="/books/the-forsyte-saga-in-chancery">The Forsyte Saga: In Chancery</a></i> by John Galsworthy</p>
+    <p><i><a href="/books/starting-strength">Starting Strength</a></i> by Mark Rippetoe</p>
+    <p><i><a href="/books/the-little-way-of-ruthie-leming">The Little Way of Ruthie Leming</a></i> by Rod Derher</p>
+    <p><i><a href="/books/thus-spake-zarathustra">Thus Spake Zarathustra</a></i> by Friedrich Nietszche</p>
+    <p><i><a href="/books/how-to-win-friends">How to Win Friends and Influence People</a></i> by Dale Carnegie</p>
+    <p><i><a href="/books/tinker-tailor-soldier-spy">Tinker, Tailor, Soldier, Spy</a></i> by John le Carre</p>
+  </div>
 </div>
