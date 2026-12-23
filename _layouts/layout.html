@@ -72,7 +72,7 @@
   </header>
 </div>
 
-{% if page.header_img %}
+{% if page.header_img and page.url == '/' %}
 <div class="hiro" style="background-image: url(/assets/images/headers/{{ page.header_img }});"></div>
 {% endif %}
 
