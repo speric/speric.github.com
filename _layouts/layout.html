@@ -37,6 +37,7 @@
     <h1 class="site-title"><a href="/">Eric Farkas</a></h1>
     <div class="site-header-bar">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="/"{% if page.url == '/' or page.url contains '/posts/' %} class="active" aria-current="page"{% endif %}>Writing</a>
         <a href="/quotes"{% if page.url contains '/quotes' %} class="active" aria-current="page"{% endif %}>Quotes</a>
         <a href="/books"{% if page.url contains '/books' %} class="active" aria-current="page"{% endif %}>Books</a>
         <a href="/about"{% if page.url contains '/about' %} class="active" aria-current="page"{% endif %}>About</a>
@@ -112,6 +113,7 @@
   <footer id="footer" class="site-footer">
     <span class="footer-copy">&copy; Eric Farkas</span>
     <div class="footer-links">
+      <a href="/">Writing</a>
       <a href="/quotes">Quotes</a>
       <a href="/books">Books</a>
       <a href="/about">About</a>

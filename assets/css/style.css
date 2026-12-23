@@ -76,7 +76,7 @@ a:hover {
 
 /* Site Header & Navigation */
 .site-header {
-  padding: 36px 0 22px;
+  padding: 32px 0 16px;
 }
 
 .site-title {
@@ -179,9 +179,13 @@ a:hover {
 
 /* Main Content */
 .content {
-  padding-top: 36px;
+  padding-top: 12px;
   padding-bottom: 40px;
   min-height: 460px;
+}
+
+.hiro + .site-container .content {
+  padding-top: 28px;
 }
 
 /* Homepage Post List */
@@ -391,12 +395,20 @@ blockquote small a:hover {
   margin-bottom: 8px;
 }
 
+#books .books-intro {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #555555;
+  margin-top: 2px;
+  margin-bottom: 18px;
+}
+
 .books-year-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 0;
   margin-bottom: 8px;
 }
 
@@ -584,8 +596,8 @@ blockquote small a:hover {
 }
 
 #books .book-quotes-intro {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.6;
   color: #555555;
   margin-bottom: 24px;
 }
@@ -760,7 +772,7 @@ blockquote small a:hover {
   }
 
   .site-header {
-    padding: 24px 0 18px;
+    padding: 24px 0 12px;
   }
 
   .site-title {
@@ -773,7 +785,11 @@ blockquote small a:hover {
   }
 
   .content {
-    padding-top: 24px;
+    padding-top: 10px;
+  }
+
+  .hiro + .site-container .content {
+    padding-top: 20px;
   }
 
   .post-links {
